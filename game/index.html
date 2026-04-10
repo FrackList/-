@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browser MMORPG</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Header UI -->
+        <div id="header-ui">
+            <div id="player-stats">
+                <span id="player-name">Игрок</span>
+                <span>Уровень: <span id="player-level">1</span></span>
+                <span>HP: <span id="player-hp">100</span>/<span id="player-max-hp">100</span></span>
+                <span>EXP: <span id="player-exp">0</span>/<span id="player-max-exp">100</span></span>
+                <span>Золото: <span id="player-gold">0</span></span>
+            </div>
+            <div id="location-info">
+                Локация: <span id="current-location">Город</span>
+            </div>
+        </div>
+
+        <!-- Main Game Canvas -->
+        <canvas id="game-canvas" width="800" height="600"></canvas>
+
+        <!-- Bottom UI -->
+        <div id="bottom-ui">
+            <!-- Tabs -->
+            <div id="tabs">
+                <button class="tab-btn active" data-tab="inventory">Инвентарь</button>
+                <button class="tab-btn" data-tab="quests">Квесты</button>
+                <button class="tab-btn" data-tab="crafting">Крафт</button>
+                <button class="tab-btn" data-tab="npcs">NPC</button>
+            </div>
+
+            <!-- Tab Contents -->
+            <div id="tab-inventory" class="tab-content active">
+                <h3>Инвентарь</h3>
+                <div id="inventory-grid"></div>
+            </div>
+
+            <div id="tab-quests" class="tab-content">
+                <h3>Активные квесты</h3>
+                <div id="quests-list"></div>
+                <h3>Доступные квесты</h3>
+                <div id="available-quests"></div>
+            </div>
+
+            <div id="tab-crafting" class="tab-content">
+                <h3>Крафт</h3>
+                <div id="crafting-recipes"></div>
+            </div>
+
+            <div id="tab-npcs" class="tab-content">
+                <h3>NPC в локации</h3>
+                <div id="npc-list"></div>
+            </div>
+        </div>
+
+        <!-- Combat Log -->
+        <div id="combat-log">
+            <h4>Лог событий</h4>
+            <div id="log-messages"></div>
+        </div>
+    </div>
+
+    <!-- Location Selector -->
+    <div id="location-selector" class="modal hidden">
+        <div class="modal-content">
+            <h2>Выберите локацию</h2>
+            <div id="location-buttons"></div>
+            <button class="close-btn">Закрыть</button>
+        </div>
+    </div>
+
+    <!-- NPC Dialog -->
+    <div id="npc-dialog" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="npc-name">NPC Name</h2>
+            <p id="npc-text">Dialog text...</p>
+            <div id="npc-options"></div>
+            <button class="close-btn">Закрыть</button>
+        </div>
+    </div>
+
+    <script src="js/utils/constants.js"></script>
+    <script src="js/utils/helpers.js"></script>
+    <script src="js/data/items.js"></script>
+    <script src="js/data/mobs.js"></script>
+    <script src="js/data/npcs.js"></script>
+    <script src="js/data/locations.js"></script>
+    <script src="js/data/recipes.js"></script>
+    <script src="js/data/quests.js"></script>
+    <script src="js/core/Game.js"></script>
+    <script src="js/core/Player.js"></script>
+    <script src="js/core/Inventory.js"></script>
+    <script src="js/entities/Mob.js"></script>
+    <script src="js/entities/NPC.js"></script>
+    <script src="js/systems/Combat.js"></script>
+    <script src="js/systems/QuestSystem.js"></script>
+    <script src="js/systems/Crafting.js"></script>
+    <script src="js/systems/Trade.js"></script>
+    <script src="js/ui/UIManager.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
